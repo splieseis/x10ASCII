@@ -5,6 +5,7 @@
 import type { Style, TableRow, ColumnStyles } from './types.js';
 import { toAscii } from './ascii.js';
 import { getStyleCodes, styleString, RESET_CODE } from './styles.js';
+import { validateStyles, validateTableData, validateColumnStyles } from './validation.js';
 
 /**
  * Log a styled message to the console
@@ -19,15 +20,20 @@ import { getStyleCodes, styleString, RESET_CODE } from './styles.js';
  * ```
  */
 export function log(message: string, styles: Style[] = []): void {
+  if (typeof message !== 'string') {
+    throw new TypeError(`[console-banner] log() expects a string, received: ${typeof message}`);
+  }
+
+  const validatedStyles = validateStyles(styles);
   let output = message;
 
   // Apply x10 transformation if requested
-  if (styles.includes('x10')) {
+  if (validatedStyles.includes('x10')) {
     output = toAscii(message);
   }
 
   // Apply styling
-  const styleCodes = getStyleCodes(styles);
+  const styleCodes = getStyleCodes(validatedStyles);
   const styledOutput = `${styleCodes}${output}${RESET_CODE}`;
 
   console.log(styledOutput);
@@ -46,7 +52,12 @@ export function log(message: string, styles: Style[] = []): void {
  * ```
  */
 export function test(number: number = 0, styles: Style[] = ['x10', 'red', 'doubleArrow']): void {
-  logTextWithNumber('TEST', number, styles);
+  if (typeof number !== 'number' || !Number.isFinite(number)) {
+    throw new TypeError(
+      `[console-banner] test() expects a finite number, received: ${typeof number}`
+    );
+  }
+  logTextWithNumber('TEST', number, validateStyles(styles));
 }
 
 /**
@@ -62,7 +73,12 @@ export function test(number: number = 0, styles: Style[] = ['x10', 'red', 'doubl
  * ```
  */
 export function here(number: number = 0, styles: Style[] = ['x10', 'green', 'doubleArrow']): void {
-  logTextWithNumber('HERE', number, styles);
+  if (typeof number !== 'number' || !Number.isFinite(number)) {
+    throw new TypeError(
+      `[console-banner] here() expects a finite number, received: ${typeof number}`
+    );
+  }
+  logTextWithNumber('HERE', number, validateStyles(styles));
 }
 
 /**
@@ -101,26 +117,25 @@ function logTextWithNumber(text: string, number: number, styles: Style[]): void 
  * ```
  */
 export function table(data: TableRow[], columnStyles: ColumnStyles): void {
+  // Validate input
+  validateTableData(data);
+
   if (data.length === 0) {
     return;
   }
 
-  // Get headers from first row
-  const firstRow = data[0];
-  if (!firstRow) {
-    return;
-  }
+  // Get headers from first row (guaranteed to exist after validation)
+  const firstRow = data[0]!;
 
-  const headers = Object.keys(firstRow).map(
-    (key) => key.charAt(0).toUpperCase() + key.slice(1)
-  );
+  const headers = Object.keys(firstRow).map((key) => key.charAt(0).toUpperCase() + key.slice(1));
 
   // Convert all values to strings
   const stringData = data.map((row) =>
-    Object.entries(row).map(([, value]) =>
-      typeof value === 'string' ? value : value.toString()
-    )
+    Object.entries(row).map(([, value]) => (typeof value === 'string' ? value : value.toString()))
   );
+
+  // Validate column styles
+  validateColumnStyles(headers.length, columnStyles);
 
   // Calculate column widths
   const columnWidths = headers.map((header, i) => {
@@ -129,9 +144,7 @@ export function table(data: TableRow[], columnStyles: ColumnStyles): void {
   });
 
   // Print headers
-  const headerRow = headers
-    .map((header, i) => header.padEnd(columnWidths[i] ?? 0, ' '))
-    .join('\t');
+  const headerRow = headers.map((header, i) => header.padEnd(columnWidths[i] ?? 0, ' ')).join('\t');
   console.log(headerRow);
 
   // Print data rows

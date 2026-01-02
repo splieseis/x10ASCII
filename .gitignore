@@ -1,7 +1,3 @@
-.replit
-replit.nix
-/result
-
 # Dependencies
 node_modules/
 

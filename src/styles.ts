@@ -48,9 +48,7 @@ export const RESET_CODE = '\x1b[0m';
  * Get ANSI escape codes for given style names
  */
 export function getStyleCodes(styles: string[]): string {
-  return styles
-    .map((style) => consoleStyles[style as ConsoleStyle] || '')
-    .join('');
+  return styles.map((style) => consoleStyles[style as ConsoleStyle] || '').join('');
 }
 
 /**
