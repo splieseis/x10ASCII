@@ -1,28 +1,75 @@
 {
-  "name": "x10ascii",
-  "version": "2.0.0",
-  "description": "Easily log, style and x10 any string!",
-  "main": "index.js",
-  "scripts": {
-    "test": "node examples.js"
+  "name": "console-banner",
+  "version": "1.0.0",
+  "description": "Create stunning ASCII art banners for your console logs - Zero dependencies, TypeScript native",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/splieseis/x10ASCII.git"
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && tsc-alias",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "keywords": [
-    "x10",
+    "console",
+    "banner",
     "ascii",
-    "fun",
-    "console.log",
+    "art",
+    "terminal",
+    "cli",
+    "logging",
+    "debug",
+    "typescript",
     "zero-dependencies",
-    "debugging",
-    "debugging-tool"
+    "ansi",
+    "colors",
+    "styling",
+    "figlet",
+    "big-text"
   ],
   "author": "Simon Plieseis",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/splieseis/x10ASCII/issues"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/splieseis/console-banner.git"
   },
-  "homepage": "https://github.com/splieseis/x10ASCII#readme"
+  "bugs": {
+    "url": "https://github.com/splieseis/console-banner/issues"
+  },
+  "homepage": "https://github.com/splieseis/console-banner#readme",
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@vitest/ui": "^1.2.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "prettier": "^3.2.4",
+    "tsc-alias": "^1.8.8",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }

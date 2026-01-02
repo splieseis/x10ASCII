@@ -1,0 +1,41 @@
+{
+  "name": "x10ascii",
+  "version": "2.0.0",
+  "description": "Easily log, style and x10 any string!",
+  "main": "index.js",
+  "scripts": {
+    "test": "node examples.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/splieseis/x10ASCII.git"
+  },
+  "keywords": [
+    "x10",
+    "ascii",
+    "fun",
+    "console.log",
+    "zero-dependencies",
+    "debugging",
+    "debugging-tool"
+  ],
+  "author": "Simon Plieseis",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/splieseis/x10ASCII/issues"
+  },
+  "homepage": "https://github.com/splieseis/x10ASCII#readme",
+  "devDependencies": {
+    "@types/node": "^20.19.27",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "@vitest/ui": "^1.6.1",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-prettier": "^5.5.4",
+    "prettier": "^3.7.4",
+    "tsc-alias": "^1.8.16",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.1"
+  }
+}
